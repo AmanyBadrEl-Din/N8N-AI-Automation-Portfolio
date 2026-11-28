@@ -85,6 +85,38 @@ h1{font-size:clamp(42px,6vw,72px);line-height:1.04;letter-spacing:-2.8px;margin:
 .connection-note{margin-top:15px;padding:13px 16px;border:1px solid #36d6b044;background:#36d6b00d;border-radius:12px;color:#b8c9d8;font-size:12px}
 .connection-note code{color:var(--mint);font-weight:700}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* Fenjan Café portfolio dashboard */
+.cafe-live-grid{display:grid;grid-template-columns:1.08fr .92fr 1fr;gap:15px;align-items:stretch}
+.cafe-chat-panel{border:2px solid #d6e3ec;border-radius:24px;background:#101d2b}
+.cafe-chat-panel .chat-messages{height:310px;background:#17130f}
+.cafe-platforms{display:flex;gap:5px;padding:4px;background:#ffffff12;border-radius:22px}
+.cafe-platforms button{border:0;border-radius:18px;padding:7px 12px;font-size:11px;font-weight:800;color:#d7e4ee;background:transparent;cursor:pointer}
+.cafe-platforms button.active{background:#fff;color:#172536}
+.cafe-platforms button[data-platform="instagram"].active{background:#e83e83;color:white}
+.cafe-chat-panel.instagram-mode .live-panel-head{background:linear-gradient(110deg,#7b2cbf,#e1306c,#f77737);margin:-15px -15px 12px;padding:15px;border-radius:18px 18px 0 0}
+.cafe-chat-panel.messenger-mode .live-panel-head{background:linear-gradient(110deg,#0866ff,#00bfe8);margin:-15px -15px 12px;padding:15px;border-radius:18px 18px 0 0}
+.cafe-chat-panel .live-panel-head b,.cafe-chat-panel .live-panel-head small{color:#fff}
+.cafe-chat-panel .pharmacy-chat-form textarea{background:#0b1520;border-color:#34475a;color:var(--ink)}
+.cafe-samples{display:flex;gap:6px;flex-wrap:wrap;padding:9px 0 0}
+.cafe-samples button{border:1px solid var(--line);background:#ffffff0b;color:#c7d5e2;border-radius:20px;padding:6px 9px;font-size:10px;cursor:pointer}
+.cafe-samples button:hover{border-color:var(--mint);color:var(--mint)}
+.cafe-dashboard-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;margin-top:20px}
+.cafe-dashboard-card{background:#17130f;border:1px solid #ffffff18;border-radius:18px;padding:16px;min-width:0}
+.cafe-dashboard-card .ops-title{margin-bottom:12px}
+.cafe-table{min-width:620px}
+.cafe-table td{white-space:nowrap}
+.cafe-post{border:1px solid #ffffff18;border-radius:13px;padding:14px;background:#211b16;margin-top:12px}
+.cafe-post small{color:var(--muted)}
+.cafe-post p{font-size:13px;line-height:1.65;margin:9px 0}
+.cafe-kitchen-card{background:#142e43;border:1px solid #2a506b;border-radius:13px;padding:13px;margin-top:12px}
+.cafe-kitchen-card h4{margin:0 0 7px;font-size:13px}
+.cafe-kitchen-card p{margin:4px 0;color:#c4d5e2;font-size:11px;white-space:pre-wrap}
+.cafe-kitchen-card .decision{margin-top:9px}
+.cafe-kitchen-card .decision span{display:block;flex:1;text-align:center;padding:7px;border-radius:8px;font-size:10px;background:#164b3d;color:#8df0c5}
+@media(max-width:1050px){.cafe-live-grid{grid-template-columns:1fr 1fr}.cafe-chat-panel{grid-column:1/-1}.cafe-dashboard-grid{grid-template-columns:1fr}}
+@media(max-width:650px){.cafe-live-grid,.cafe-dashboard-grid{grid-template-columns:1fr}.cafe-chat-panel{grid-column:auto}.cafe-chat-panel .chat-messages{height:260px}}
+
 @media(max-width:1050px){.pharmacy-live-grid{grid-template-columns:1fr 1fr}.whatsapp-panel{grid-column:1/-1}.chat-messages{height:260px}}
 @media(max-width:650px){.pharmacy-live-grid{grid-template-columns:1fr}.whatsapp-panel{grid-column:auto}.live-panel{min-height:unset}.chat-messages{height:260px}}
 
@@ -307,49 +339,93 @@ h1{font-size:clamp(42px,6vw,72px);line-height:1.04;letter-spacing:-2.8px;margin:
   </div></div>
   <div class="wrap section">
     <div class="section-head"><div class="eyebrow">Customer experience</div><h2>Chat with Fenjan Café</h2>
-      <p>Try the website chat interface. Once the café webhook is configured, messages submitted here will be sent to the n8n workflow.</p>
+      <p>Choose a channel and try one of the sample messages. The same ordering workflow handles both chat experiences.</p>
     </div>
-    <div class="pharmacy-live-grid cafe-live-grid">
-      <section class="live-panel cafe-chat-panel" aria-label="Fenjan Cafe customer chat">
+    <div class="cafe-live-grid">
+      <section class="live-panel cafe-chat-panel messenger-mode" id="cafeChatPanel" aria-label="Fenjan Cafe customer chat">
         <div class="live-panel-head">
-          <div class="wa-brand live-brand"><span class="wa-symbol" style="background:#9b6a35">☕</span><div><b>Fenjan Café</b><small>Website customer chat</small></div></div>
-          <span class="live-indicator" id="cafeConnection">● Not connected</span>
+          <div class="wa-brand live-brand"><span class="wa-symbol" style="background:#fff;color:#0878e8">☕</span><div><b>Fenjan Café</b><small id="cafeChannelCaption">Messenger · replies instantly</small></div></div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end">
+            <div class="cafe-platforms" role="tablist" aria-label="Chat channel">
+              <button type="button" class="active" data-platform="messenger">Messenger</button>
+              <button type="button" data-platform="instagram">Instagram</button>
+            </div>
+            <span class="live-indicator" id="cafeConnection">● Not connected</span>
+          </div>
         </div>
         <div class="chat-messages" id="cafeMessages" aria-live="polite">
-          <div class="bubble">Welcome to Fenjan Café! ☕ Ask us about today's special, our menu, delivery, or place an order.</div>
-          <div class="bubble user">Hi! What is today's special?</div>
-          <div class="bubble success">This is a sample conversation. Connect the n8n webhook to receive live replies.</div>
+          <div class="bubble">Welcome to Fenjan Café! ☕ Ask about the menu, today's special, delivery, or place an order.</div>
         </div>
         <form id="cafeChatForm" class="pharmacy-chat-form">
           <label class="sr-only" for="cafeMessage">Message Fenjan Café</label>
-          <textarea id="cafeMessage" rows="2" placeholder="Type your message to Fenjan Café…" required></textarea>
-          <div class="chat-actions"><button class="btn small" id="sendCafeMessage" type="submit">Send message ➤</button></div>
+          <textarea id="cafeMessage" rows="2" placeholder="Message Fenjan…" required></textarea>
+          <div class="chat-actions"><button class="btn small" id="sendCafeMessage" type="submit">Send ➤</button></div>
         </form>
-        <p class="panel-caption">Website chat demo. This is separate from Meta's Messenger and Instagram triggers; it needs an n8n Webhook Trigger for live website messages.</p>
-      </section>
-      <section class="live-panel cafe-info-panel" aria-label="Fenjan Cafe order information">
-        <div class="live-panel-head"><div><b>☕ How ordering works</b><small>Connected workflow overview</small></div><span class="pill">n8n</span></div>
-        <div class="execution-log">
-          <div class="exec-row"><i class="dot"></i><span><b>Receive customer message</b><small>Website webhook or Meta DM trigger</small></span></div>
-          <div class="exec-row"><i class="dot"></i><span><b>Read menu and cart</b><small>Retrieve current items and customer cart</small></span></div>
-          <div class="exec-row"><i class="dot"></i><span><b>AI understands the request</b><small>Gemini interprets the customer's message</small></span></div>
-          <div class="exec-row"><i class="dot"></i><span><b>Route the next action</b><small>Reply, update cart, confirm order or request a person</small></span></div>
-          <div class="exec-row"><i class="dot warn"></i><span><b>Kitchen notification</b><small>Confirmed orders are sent to the kitchen Telegram group</small></span></div>
+        <div class="cafe-samples" aria-label="Sample test messages">
+          <button type="button" data-test="hi">hi</button>
+          <button type="button" data-test="menu">menu</button>
+          <button type="button" data-test="I want 2 Spanish Latte">2 Spanish Latte</button>
+          <button type="button" data-test="I want delivery">delivery</button>
+          <button type="button" data-test="confirm">confirm</button>
+          <button type="button" data-test="I want to talk to a person">call a human</button>
         </div>
-        <div class="request-summary" id="cafeRequestSummary"><b>Latest message</b><p>No live message sent yet.</p></div>
+        <p class="panel-caption">Use the sample prompts above to test the chat. Each channel has its own saved customer session and cart.</p>
       </section>
-      <section class="live-panel cafe-special-panel" aria-label="Fenjan Cafe menu information">
-        <div class="live-panel-head"><div><b>Today's menu & special</b><small>Live data comes from the café Google Sheet</small></div><span class="live-indicator">● Awaiting data</span></div>
-        <div class="telegram-feed">
-          <div class="telegram-intro">The n8n workflow reads the Menu and Specials sheets so the assistant can answer using current café information.</div>
-          <div class="telegram-card live-telegram-card"><h4>Today's special</h4><p>The current special will be displayed here when the website is connected to a menu/specials endpoint.</p></div>
-          <div class="telegram-card live-telegram-card"><h4>Ordering options</h4><p>Ask the assistant about available items, prices, pickup, delivery and your cart.</p></div>
+
+      <section class="live-panel" aria-label="n8n execution log">
+        <div class="live-panel-head"><div><b>⚙ n8n execution log</b><small>Website Chat · W3</small></div><span class="pill" id="cafeExecutionState">waiting</span></div>
+        <div class="execution-log" id="cafeExecutionLog" aria-live="polite">
+          <div class="exec-row"><i class="dot"></i><span><b>Workflow ready</b><small>Waiting for a customer message</small></span></div>
+          <div class="exec-row"><i class="dot"></i><span><b>Read menu & cart</b><small>Google Sheets lookup</small></span></div>
+          <div class="exec-row"><i class="dot"></i><span><b>AI reads the message</b><small>Gemini intent detection</small></span></div>
+          <div class="exec-row"><i class="dot warn"></i><span><b>Route action</b><small>Reply, save cart, confirm or human support</small></span></div>
         </div>
+        <div class="request-summary" id="cafeRequestSummary"><b>Latest message</b><p>No message sent yet.</p></div>
+      </section>
+
+      <section class="live-panel" aria-label="Fenjan kitchen Telegram">
+        <div class="live-panel-head"><div class="telegram-brand"><span>✈</span><div><b>Fenjan Kitchen · Telegram</b><small>Kitchen & staff notifications</small></div></div><span class="live-indicator">staff</span></div>
+        <div class="telegram-intro">Confirmed orders and “call a human” alerts are sent to the café team.</div>
+        <div id="cafeKitchenFeed">
+          <div class="cafe-kitchen-card"><h4>🧾 No new website orders yet</h4><p>When a customer confirms an order, the kitchen alert will appear here.</p></div>
+        </div>
+        <p class="panel-caption">This is a visual website panel. It does not read Telegram messages live; real alerts are delivered to your Telegram group by n8n.</p>
       </section>
     </div>
-    <div class="connection-note"><b>Live connection:</b> add the production URL of a dedicated n8n website-chat Webhook in the <code>CAFE_CONFIG</code> object near the bottom of this HTML file. The current Messenger and Instagram Trigger nodes cannot receive messages directly from a browser chat widget.</div>
+
+    <div class="cafe-dashboard-grid">
+      <section class="cafe-dashboard-card" aria-label="Fenjan Cafe Google Sheet data">
+        <div class="ops-title"><div><b>▦ Google Sheet · Fenjan Café · Orders by DM</b><br><small>Menu, Carts, Orders, Specials and Errors</small></div><span class="pill">5 tabs</span></div>
+        <div class="db-tabs" role="tablist" aria-label="Fenjan data tables">
+          <button class="db-tab active" data-cafe-table="cafeMenuTable">Menu</button>
+          <button class="db-tab" data-cafe-table="cafeCartsTable">Carts</button>
+          <button class="db-tab" data-cafe-table="cafeOrdersTable">Orders</button>
+          <button class="db-tab" data-cafe-table="cafeSpecialsTable">Specials</button>
+          <button class="db-tab" data-cafe-table="cafeErrorsTable">Errors</button>
+        </div>
+        <div class="table-wrap db-table active" id="cafeMenuTable"><table class="table cafe-table"><thead><tr><th>Item ID</th><th>Item</th><th>Price EGP</th><th>Available</th></tr></thead><tbody>
+          <tr><td>D01</td><td>Turkish Coffee</td><td>45</td><td><span class="stock">yes</span></td></tr>
+          <tr><td>D02</td><td>Spanish Latte</td><td>85</td><td><span class="stock">yes</span></td></tr>
+          <tr><td>D03</td><td>Iced Caramel Latte</td><td>90</td><td><span class="stock">yes</span></td></tr>
+          <tr><td>F01</td><td>Cheese Croissant</td><td>65</td><td><span class="stock">yes</span></td></tr>
+        </tbody></table></div>
+        <div class="table-wrap db-table" id="cafeCartsTable"><table class="table cafe-table"><thead><tr><th>Customer ID</th><th>Items</th><th>Total</th><th>Status</th></tr></thead><tbody><tr><td>sample-messenger</td><td>2 × Spanish Latte</td><td>170 EGP</td><td><span class="stock low">open · sample</span></td></tr></tbody></table></div>
+        <div class="table-wrap db-table" id="cafeOrdersTable"><table class="table cafe-table"><thead><tr><th>Order ID</th><th>Channel</th><th>Items</th><th>Total</th><th>Status</th></tr></thead><tbody><tr><td>F-DEMO-001</td><td>Messenger</td><td>1 Turkish Coffee</td><td>45 EGP</td><td><span class="stock">sample</span></td></tr></tbody></table></div>
+        <div class="table-wrap db-table" id="cafeSpecialsTable"><table class="table cafe-table"><thead><tr><th>Date</th><th>Special</th><th>Posted</th></tr></thead><tbody><tr><td>Today</td><td>Turkish coffee + cheese croissant</td><td><span class="stock low">sample</span></td></tr></tbody></table></div>
+        <div class="table-wrap db-table" id="cafeErrorsTable"><table class="table cafe-table"><thead><tr><th>Timestamp</th><th>Workflow</th><th>Error</th><th>Status</th></tr></thead><tbody><tr><td>—</td><td>Website Chat</td><td>No errors recorded in this sample</td><td><span class="stock">clear</span></td></tr></tbody></table></div>
+        <p class="panel-caption">Illustrative sample rows for the portfolio preview. These tables are not yet connected to live Google Sheets data.</p>
+      </section>
+
+      <section class="cafe-dashboard-card" aria-label="Fenjan Cafe Facebook page">
+        <div class="ops-title"><div><b>f Fenjan Café · Facebook Page</b><br><small>Daily special posts</small></div><span class="pill">page posts</span></div>
+        <div class="cafe-post"><small>Fenjan Café · Sample post</small><p>☀️ Good morning! Turkish coffee + cheese croissant for 110 EGP today. DM us “menu” to order.</p><small>Illustrative preview · connect Meta Page API for live posts</small></div>
+        <div class="connection-note"><b>Daily Special workflow</b><br>The scheduled n8n workflow selects an unposted item from the Specials sheet and publishes it to the Facebook Page.</div>
+      </section>
+    </div>
+    <div class="connection-note"><b>Live chat setup:</b> add the production URL of the W3 Website Chat Trigger in <code>CAFE_CONFIG</code>. The Messenger and Instagram tabs here simulate the two customer channels through the website webhook; they do not send messages to Meta directly.</div>
   </div>
 </section>
+
 
 </main>
 <footer class="footer"><div class="wrap footer-inner"><span>© <span id="year"></span> AB_AI_Automation · AI Automation Portfolio</span><span>Designed with n8n · AI agents · workflow orchestration</span></div></footer>
@@ -367,9 +443,9 @@ function showPage(name){
 document.querySelectorAll(".navlinks button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
 document.getElementById("menuBtn").addEventListener("click",()=>document.getElementById("navLinks").classList.toggle("open"));
 document.getElementById("year").textContent=new Date().getFullYear();
-document.querySelectorAll(".db-tab").forEach(button=>{
+document.querySelectorAll(".db-tab[data-table]").forEach(button=>{
   button.addEventListener("click",()=>{
-    document.querySelectorAll(".db-tab").forEach(b=>b.classList.toggle("active",b===button));
+    document.querySelectorAll(".db-tab[data-table]").forEach(b=>b.classList.toggle("active",b===button));
     document.querySelectorAll(".db-table").forEach(table=>table.classList.toggle("active",table.id===button.dataset.table));
   });
 });
@@ -534,22 +610,103 @@ document.getElementById("pharmacyChatForm").addEventListener("submit",async even
 });
 
 
-/* ---------------- FENJAN CAFE WEBSITE CHAT ----------------
-   The browser needs a dedicated n8n Webhook Trigger.
-   Never put Meta access tokens or other secrets in this public HTML.
-*/
+/* ---------------- FENJAN CAFE WEBSITE CHAT ---------------- */
 const CAFE_CONFIG = {
   requestWebhook: "PASTE_FENJAN_WEBSITE_CHAT_WEBHOOK_URL_HERE",
   demoMode: true
 };
 
+let activeCafePlatform = "messenger";
+const cafeChatPanel = document.getElementById("cafeChatPanel");
+const cafeMessages = document.getElementById("cafeMessages");
+const cafeExecutionLog = document.getElementById("cafeExecutionLog");
+const cafeExecutionState = document.getElementById("cafeExecutionState");
+
+function getCafeSession(platform) {
+  const key = "fenjan_cafe_session_" + platform;
+  let id = localStorage.getItem(key);
+  if (!id) {
+    id = "web-" + platform + "-" + (window.crypto?.randomUUID ? crypto.randomUUID() : Date.now() + "-" + Math.random().toString(36).slice(2));
+    localStorage.setItem(key, id);
+  }
+  return id;
+}
+
 function addCafeMessage(text, kind = "bot") {
   const el = document.createElement("div");
   el.className = "bubble" + (kind === "user" ? " user" : kind === "success" ? " success" : kind === "warning" ? " warning" : "");
   el.textContent = text;
-  const box = document.getElementById("cafeMessages");
-  box.appendChild(el);
-  box.scrollTop = box.scrollHeight;
+  cafeMessages.appendChild(el);
+  cafeMessages.scrollTop = cafeMessages.scrollHeight;
+}
+
+function setCafeLog(state, lines) {
+  cafeExecutionState.textContent = state;
+  cafeExecutionLog.replaceChildren();
+  lines.forEach(line => {
+    const row = document.createElement("div");
+    row.className = "exec-row";
+    const dot = document.createElement("i");
+    dot.className = "dot" + (line[2] ? " " + line[2] : "");
+    const body = document.createElement("span");
+    const title = document.createElement("b");
+    title.textContent = line[0];
+    const detail = document.createElement("small");
+    detail.textContent = line[1];
+    body.append(title, detail);
+    row.append(dot, body);
+    cafeExecutionLog.append(row);
+  });
+}
+
+function switchCafePlatform(platform) {
+  activeCafePlatform = platform;
+  document.querySelectorAll(".cafe-platforms button").forEach(button =>
+    button.classList.toggle("active", button.dataset.platform === platform)
+  );
+  cafeChatPanel.classList.toggle("messenger-mode", platform === "messenger");
+  cafeChatPanel.classList.toggle("instagram-mode", platform === "instagram");
+  document.getElementById("cafeChannelCaption").textContent =
+    platform === "messenger" ? "Messenger · replies instantly" : "Instagram · replies instantly";
+  document.getElementById("cafeMessage").placeholder =
+    platform === "messenger" ? "Message Fenjan…" : "Message Fenjan on Instagram…";
+  cafeMessages.replaceChildren();
+  addCafeMessage(platform === "messenger"
+    ? "Welcome to Fenjan Café! ☕ You're chatting through Messenger. How can we help?"
+    : "Welcome to Fenjan Café! ☕ You're chatting through Instagram. How can we help?");
+}
+document.querySelectorAll(".cafe-platforms button").forEach(button =>
+  button.addEventListener("click", () => switchCafePlatform(button.dataset.platform))
+);
+
+document.querySelectorAll(".cafe-samples button").forEach(button => {
+  button.addEventListener("click", () => {
+    document.getElementById("cafeMessage").value = button.dataset.test;
+    document.getElementById("cafeMessage").focus();
+  });
+});
+
+document.querySelectorAll(".db-tab[data-cafe-table]").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".db-tab[data-cafe-table]").forEach(tab =>
+      tab.classList.toggle("active", tab === button)
+    );
+    document.querySelectorAll("#cafe .db-table").forEach(table =>
+      table.classList.toggle("active", table.id === button.dataset.cafeTable)
+    );
+  });
+});
+
+function addCafeKitchenAlert(title, details) {
+  const feed = document.getElementById("cafeKitchenFeed");
+  const card = document.createElement("div");
+  card.className = "cafe-kitchen-card";
+  const heading = document.createElement("h4");
+  heading.textContent = title;
+  const body = document.createElement("p");
+  body.textContent = details;
+  card.append(heading, body);
+  feed.prepend(card);
 }
 
 document.getElementById("cafeChatForm").addEventListener("submit", async event => {
@@ -557,21 +714,33 @@ document.getElementById("cafeChatForm").addEventListener("submit", async event =
   const input = document.getElementById("cafeMessage");
   const message = input.value.trim();
   if (!message) return;
+
   addCafeMessage(message, "user");
   input.value = "";
-
   const connection = document.getElementById("cafeConnection");
   const summary = document.getElementById("cafeRequestSummary");
   const sendButton = document.getElementById("sendCafeMessage");
   sendButton.disabled = true;
-  summary.querySelector("p").textContent = "Sending message to the café workflow…";
+  summary.querySelector("p").textContent = "Sending message to W3…";
+  setCafeLog("processing", [
+    ["Website Chat Trigger", "Customer message received", ""],
+    ["Read Website Message", "Platform and customer session identified", ""],
+    ["Read Menu & Find Cart", "Reading Google Sheets data", "warn"],
+    ["AI Read Order", "Waiting for Gemini response", "warn"],
+    ["Route Action", "Waiting for workflow decision", "warn"]
+  ]);
 
   try {
     if (CAFE_CONFIG.requestWebhook && !CAFE_CONFIG.requestWebhook.includes("PASTE_")) {
       const response = await fetch(CAFE_CONFIG.requestWebhook, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message, platform: "website", sender_id: "website-visitor", source: "FenjanCafePortfolio" })
+        body: JSON.stringify({
+          message,
+          platform: activeCafePlatform,
+          sender_id: getCafeSession(activeCafePlatform),
+          source: "FenjanCafePortfolio"
+        })
       });
       if (!response.ok) throw new Error("Webhook returned HTTP " + response.status);
       const data = await response.json();
@@ -580,21 +749,41 @@ document.getElementById("cafeChatForm").addEventListener("submit", async event =
       addCafeMessage(String(reply), "success");
       connection.textContent = "● n8n connected";
       connection.classList.add("on");
-      summary.querySelector("p").textContent = "Message sent successfully. Response received from n8n.";
+      summary.querySelector("p").textContent =
+        "Channel: " + activeCafePlatform + " · Action: " + (data.action || "reply") +
+        (data.order_id ? " · Order: " + data.order_id : "");
+      setCafeLog("succeeded", [
+        ["Website Chat Trigger", "Webhook received the message", ""],
+        ["Read Menu & Find Cart", "Google Sheets lookup completed", ""],
+        ["AI Read Order", "Gemini response received", ""],
+        ["Decide Reply", "Action: " + (data.action || "reply"), ""],
+        ["Website Response", "Reply returned to the browser", ""]
+      ]);
+      if (data.action === "confirm") {
+        addCafeKitchenAlert("🧾 New website order " + (data.order_id || ""), "A confirmed order was sent to the kitchen Telegram group. Check Telegram for the full order details.");
+      } else if (data.action === "human") {
+        addCafeKitchenAlert("🙋 Human assistance requested", "Channel: " + activeCafePlatform + "\nCustomer: " + message + "\nThe team has been notified in Telegram.");
+      }
     } else if (CAFE_CONFIG.demoMode) {
-      await new Promise(resolve => setTimeout(resolve, 500));
-      addCafeMessage("The chat interface is working, but it is still in demo mode. Add the n8n website-chat webhook URL to enable live AI replies.", "warning");
+      await new Promise(resolve => setTimeout(resolve, 450));
+      addCafeMessage("Demo mode is active. Add the W3 production webhook URL in CAFE_CONFIG to receive a real AI response.", "warning");
       connection.textContent = "● Demo mode";
       connection.classList.remove("on");
-      summary.querySelector("p").textContent = "Demo message: " + message;
+      summary.querySelector("p").textContent = "Demo message only · " + activeCafePlatform + " · " + message;
+      setCafeLog("demo", [
+        ["Website Chat", "Sample message captured in the browser", ""],
+        ["Webhook", "Not connected yet", "warn"],
+        ["AI & Google Sheets", "No live execution has occurred", "warn"]
+      ]);
     } else {
-      throw new Error("Add the n8n website-chat webhook URL in CAFE_CONFIG.");
+      throw new Error("Add the W3 website-chat production webhook URL in CAFE_CONFIG.");
     }
   } catch (error) {
     addCafeMessage("We couldn't reach the café assistant. Please try again later.", "warning");
     connection.textContent = "● Connection error";
     connection.classList.remove("on");
     summary.querySelector("p").textContent = error.message;
+    setCafeLog("error", [["Request failed", error.message, "red"]]);
   } finally {
     sendButton.disabled = false;
   }
