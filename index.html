@@ -433,13 +433,29 @@ h1{font-size:clamp(42px,6vw,72px);line-height:1.04;letter-spacing:-2.8px;margin:
 <script>
 /* ---------------- NAVIGATION ---------------- */
 const pages = ["home","hr","pharmacy","cafe"];
-function showPage(name){
+function showPage(name, updateHistory = true){
   if(!pages.includes(name)) return;
   document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===name));
   document.querySelectorAll(".navlinks button").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
   document.getElementById("navLinks").classList.remove("open");
+
+  // Keep the selected page in the URL so refresh and shared links reopen it.
+  if(updateHistory && window.location.hash !== "#" + name){
+    window.history.pushState({page:name}, "", "#" + name);
+  }
   window.scrollTo({top:0,behavior:"smooth"});
 }
+
+// Restore the selected page on first load (including after browser refresh).
+const initialPage = window.location.hash.replace("#", "");
+showPage(pages.includes(initialPage) ? initialPage : "home", false);
+
+// Keep browser Back/Forward navigation in sync with the visible page.
+window.addEventListener("popstate", () => {
+  const page = window.location.hash.replace("#", "");
+  showPage(pages.includes(page) ? page : "home", false);
+});
+
 document.querySelectorAll(".navlinks button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
 document.getElementById("menuBtn").addEventListener("click",()=>document.getElementById("navLinks").classList.toggle("open"));
 document.getElementById("year").textContent=new Date().getFullYear();
