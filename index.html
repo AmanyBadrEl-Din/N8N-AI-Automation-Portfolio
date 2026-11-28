@@ -422,7 +422,7 @@ h1{font-size:clamp(42px,6vw,72px);line-height:1.04;letter-spacing:-2.8px;margin:
         <div class="connection-note"><b>Daily Special workflow</b><br>The scheduled n8n workflow selects an unposted item from the Specials sheet and publishes it to the Facebook Page.</div>
       </section>
     </div>
-    <div class="connection-note"><b>Live chat setup:</b> add the production URL of the W3 Website Chat Trigger in <code>CAFE_CONFIG</code>. The Messenger and Instagram tabs here simulate the two customer channels through the website webhook; they do not send messages to Meta directly.</div>
+    <div class="connection-note"><b>Live chat setup:</b> connected to the W3 Website Chat Trigger production webhook. The Messenger and Instagram tabs here simulate the two customer channels through the website webhook; they do not send messages to Meta directly.</div>
   </div>
 </section>
 
@@ -628,8 +628,8 @@ document.getElementById("pharmacyChatForm").addEventListener("submit",async even
 
 /* ---------------- FENJAN CAFE WEBSITE CHAT ---------------- */
 const CAFE_CONFIG = {
-  requestWebhook: "PASTE_FENJAN_WEBSITE_CHAT_WEBHOOK_URL_HERE",
-  demoMode: true
+  requestWebhook: "https://bullion-unmade-blatantly.ngrok-free.dev/webhook/e04d98fd-3791-4c68-a4b4-211854ee96a1",
+  demoMode: false
 };
 
 let activeCafePlatform = "messenger";
